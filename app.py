@@ -38,9 +38,9 @@ def check_password():
 
 if not check_password():
     st.stop()
-    if st.button("Logout"):
-    st.session_state["authenticated"] = False
-    st.rerun()
+if st.button("Logout"):
+   st.session_state["authenticated"] = False
+   st.rerun()
 
 # --------------------------------------------------
 # PAGE CONFIG
