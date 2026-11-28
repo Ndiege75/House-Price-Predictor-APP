@@ -8,6 +8,36 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 import plotly.express as px 
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
+import hmac
+## Password Protection
+def check_password():
+    if st.session_state.get("authenticated", False):
+        return True
+
+    st.title("Nairobi House Price Prediction")
+    st.subheader("Restricted Access")
+    st.write("Please enter the password to access this application.")
+
+    password = st.text_input(
+        "Enter Password",
+        type="password"
+    )
+
+    if st.button("Login"):
+        if hmac.compare_digest(
+            password,
+            st.secrets["APP_PASSWORD"]
+        ):
+            st.session_state["authenticated"] = True
+            st.rerun()
+        else:
+            st.error("Incorrect password. Please try again.")
+
+    return False
+
+
+if not check_password():
+    st.stop()
 
 # --------------------------------------------------
 # PAGE CONFIG
