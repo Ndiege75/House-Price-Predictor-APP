@@ -9,6 +9,15 @@ import plotly.express as px
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import hmac
+# --------------------------------------------------
+# PAGE CONFIG
+# --------------------------------------------------
+st.set_page_config(
+    page_title="Housing Price Prediction App",
+    page_icon="🏠",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
 ## Password Protection
 def check_password():
     if st.session_state.get("authenticated", False):
@@ -41,17 +50,6 @@ if not check_password():
 if st.button("Logout"):
    st.session_state["authenticated"] = False
    st.rerun()
-
-# --------------------------------------------------
-# PAGE CONFIG
-# --------------------------------------------------
-st.set_page_config(
-    page_title="Housing Price Prediction App",
-    page_icon="🏠",
-    layout="wide",
-    initial_sidebar_state="expanded"
-)
-
 # Custom CSS
 st.markdown("""
 <style>
